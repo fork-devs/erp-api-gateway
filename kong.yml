@@ -141,7 +141,7 @@ services:
   # 6. WORK ORDER SERVICE (Ordenes de Trabajo y Sagas - Puerto 8088)
   # ---------------------------------------------------------------------------
   - name: erp-work-order-service
-    url: http://erp-work-order-service:8087
+    url: ${WORK_ORDER_SERVICE_URL:http://erp-work-order-service:8088}
     connect_timeout: 5000
     read_timeout: 15000
     write_timeout: 15000
@@ -187,7 +187,7 @@ services:
   # 8. IOT INGESTION SERVICE (Telemetria Vehicular - Puerto 8087)
   # ---------------------------------------------------------------------------
   - name: erp-iot-ingestion
-    url: http://erp-iot-ingestion:8089
+    url: ${IOT_INGESTION_SERVICE_URL:http://erp-iot-ingestion:8087}
     connect_timeout: 3000
     read_timeout: 5000
     write_timeout: 5000
@@ -218,6 +218,7 @@ services:
       - name: iot-processor-routes
         paths:
           - /api/v1/iot/diagnostics
+          - /api/v1/iot/alerts
           - ~/api/v1/vehicles/[^/]+/(telemetry-snapshots|dtc-alerts)
           - ~/api/v1/obd2-device-registrations/[^/]+/(telemetry-snapshots|dtc-alerts)
         strip_path: false
@@ -324,7 +325,6 @@ plugins:
 consumers:
   - username: driveos-platform
     jwt_secrets:
-      - key: "${JWT_ISSUER:erp-auth-service}"
+      - key: ${JWT_ISSUER:erp-auth-service}
         algorithm: RS256
-        rsa_public_key: |
-          ${JWT_PUBLIC_KEY}
+        rsa_public_key: ${JWT_PUBLIC_KEY}
