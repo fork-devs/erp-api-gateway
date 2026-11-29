@@ -31,8 +31,14 @@ properties:
         env:
           - name: KONG_DATABASE
             value: "off"
-          - name: KONG_DECLARATIVE_CONFIG
-            value: "/etc/kong/kong.yml"
+          - name: WORK_ORDER_SERVICE_URL
+            value: "http://erp-work-order-service:8087"
+          - name: IOT_INGESTION_SERVICE_URL
+            value: "http://erp-iot-ingestion:8089"
+          - name: JWT_ISSUER
+            value: "${JWT_ISSUER}"
+          - name: JWT_PUBLIC_KEY
+            value: "${JWT_PUBLIC_KEY}"
           - name: REDIS_HOST
             value: "erp-redis-service"
           - name: REDIS_PORT
