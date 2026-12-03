@@ -1,9 +1,4 @@
-# =============================================================================
-# ERP API GATEWAY — ENTORNO LOCAL (KONG OSS DB-LESS + REDIS)
-# =============================================================================
-# Levanta Kong Gateway en modo declarativo sin base de datos junto con Redis
-# para pruebas locales de enrutamiento y rate-limiting distribuido.
-# =============================================================================
+# Local development Compose configuration for erp-api-gateway (Kong OSS DB-less + Redis)
 
 services:
   kong-gateway:
@@ -21,8 +16,8 @@ services:
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
     ports:
-      - '8000:8000' # Proxy Publico
-      - '127.0.0.1:8001:8001' # Admin API protegida (solo accesible localmente)
+      - '8000:8000' # Public proxy
+      - '127.0.0.1:8001:8001' # Admin API (localhost only)
     depends_on:
       redis-ratelimit:
         condition: service_healthy
