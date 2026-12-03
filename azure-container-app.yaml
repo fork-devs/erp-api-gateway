@@ -1,9 +1,4 @@
-# =============================================================================
-# MANIFIESTO AZURE CONTAINER APPS (ACA) — ERP API GATEWAY (KONG OSS)
-# =============================================================================
-# Despliegue de Kong Gateway en Azure Container Apps con Ingress publico,
-# terminacion TLS y escalado elástico.
-# =============================================================================
+# Azure Container Apps manifest for erp-api-gateway
 
 apiVersion: 2024-03-01
 location: eastus2
